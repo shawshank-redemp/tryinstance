@@ -326,55 +326,40 @@ export class AiConnectorsService {
   }
 
   async getTelemetry(companyId: string): Promise<AiTelemetrySummaryDto> {
-    const logs = await this.prisma.aiExecutionLog.findMany({
-      where: { companyId },
-      orderBy: { createdAt: 'desc' },
-      take: 100,
-    });
-
-    let totalInboundTokens = 0;
-    let totalOutboundTokens = 0;
-    let totalEstimatedCost = 0;
-    let totalLatency = 0;
+    const [totals, groups, failoverLogs] = await Promise.all([
+      this.prisma.aiExecutionLog.aggregate({
+        where: { companyId },
+        _sum: { inputTokens: true, outputTokens: true, estimatedCost: true, latencyMs: true },
+        _count: { _all: true },
+      }),
+      this.prisma.aiExecutionLog.groupBy({
+        by: ['providerKey', 'status'],
+        where: { companyId },
+        _sum: { estimatedCost: true, latencyMs: true },
+        _count: { _all: true },
+        orderBy: { providerKey: 'asc' },
+      }),
+      this.prisma.aiExecutionLog.findMany({
+        where: { companyId, OR: [{ wasFallback: true }, { status: 'FAILED' }] },
+        orderBy: { createdAt: 'desc' },
+        take: 10,
+      }),
+    ]);
 
     const providerMap = new Map<
       string,
       { count: number; errors: number; totalLatency: number; totalCost: number }
     >();
 
-    const recentFailovers: any[] = [];
-
-    for (const log of logs) {
-      const inTok = log.inputTokens || 0;
-      const outTok = log.outputTokens || 0;
-      const cost = log.estimatedCost || 0;
-      const lat = log.latencyMs || 0;
-
-      totalInboundTokens += inTok;
-      totalOutboundTokens += outTok;
-      totalEstimatedCost += cost;
-      totalLatency += lat;
-
-      const pKey = log.providerKey;
-      const current = providerMap.get(pKey) || { count: 0, errors: 0, totalLatency: 0, totalCost: 0 };
-      current.count += 1;
-      current.totalLatency += lat;
-      current.totalCost += cost;
-      if (log.status !== 'SUCCESS') {
-        current.errors += 1;
+    for (const group of groups) {
+      const current = providerMap.get(group.providerKey) || { count: 0, errors: 0, totalLatency: 0, totalCost: 0 };
+      current.count += group._count._all;
+      current.totalLatency += group._sum.latencyMs || 0;
+      current.totalCost += group._sum.estimatedCost || 0;
+      if (group.status !== 'SUCCESS') {
+        current.errors += group._count._all;
       }
-      providerMap.set(pKey, current);
-
-      if ((log.wasFallback && log.fallbackFromProvider) || log.status === 'FAILED') {
-        recentFailovers.push({
-          id: log.id,
-          conversationId: log.conversationId || undefined,
-          fromProvider: log.fallbackFromProvider || log.providerKey || 'unknown',
-          toProvider: log.status === 'FAILED' ? 'OUTAGE_FALLBACK' : log.providerKey,
-          toModel: log.modelId,
-          timestamp: log.createdAt.toISOString(),
-        });
-      }
+      providerMap.set(group.providerKey, current);
     }
 
     const providerStats = Array.from(providerMap.entries()).map(([pKey, stats]) => ({
@@ -385,14 +370,23 @@ export class AiConnectorsService {
       estimatedCost: Number(stats.totalCost.toFixed(4)),
     }));
 
+    const totalRequests = totals._count._all;
+
     return {
-      totalInboundTokens,
-      totalOutboundTokens,
-      totalEstimatedCost: Number(totalEstimatedCost.toFixed(4)),
-      totalRequests: logs.length,
-      averageLatencyMs: logs.length > 0 ? Math.round(totalLatency / logs.length) : 0,
+      totalInboundTokens: totals._sum.inputTokens || 0,
+      totalOutboundTokens: totals._sum.outputTokens || 0,
+      totalEstimatedCost: Number((totals._sum.estimatedCost || 0).toFixed(4)),
+      totalRequests,
+      averageLatencyMs: totalRequests > 0 ? Math.round((totals._sum.latencyMs || 0) / totalRequests) : 0,
       providerStats,
-      recentFailovers: recentFailovers.slice(0, 10),
+      recentFailovers: failoverLogs.map((log: any) => ({
+        id: log.id,
+        conversationId: log.conversationId || undefined,
+        fromProvider: log.fallbackFromProvider || log.providerKey || 'unknown',
+        toProvider: log.status === 'FAILED' ? 'OUTAGE_FALLBACK' : log.providerKey,
+        toModel: log.modelId,
+        timestamp: log.createdAt.toISOString(),
+      })),
     };
   }
 

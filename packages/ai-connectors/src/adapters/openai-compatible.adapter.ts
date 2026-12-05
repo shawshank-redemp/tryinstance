@@ -6,6 +6,10 @@ import {
   AiProviderAdapter,
 } from './base';
 
+// Custom endpoints are untrusted: a non-integer count would make the log insert fail, so treat it as missing.
+const toTokenCount = (value: unknown): number | undefined =>
+  Number.isInteger(value) && (value as number) >= 0 ? (value as number) : undefined;
+
 export class OpenAiCompatibleAdapter implements AiProviderAdapter {
   constructor(
     public readonly providerKey: AiProviderKey,
@@ -108,8 +112,10 @@ export class OpenAiCompatibleAdapter implements AiProviderAdapter {
       const data = await response.json();
       const text = data?.choices?.[0]?.message?.content || '';
       const tokensUsed = data?.usage?.total_tokens;
+      const inputTokens = toTokenCount(data?.usage?.prompt_tokens);
+      const outputTokens = toTokenCount(data?.usage?.completion_tokens);
 
-      return { text, latencyMs, tokensUsed };
+      return { text, latencyMs, tokensUsed, inputTokens, outputTokens };
     } catch (err: any) {
       clearTimeout(timeoutId);
       if (err.name === 'AbortError' || err.message?.includes('aborted')) {
