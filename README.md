@@ -169,3 +169,8 @@ For vulnerability disclosures and security policies, please consult [SECURITY.md
 
 - Instance platform (`apps/*`, `packages/*` except `packages/mcp`): [AGPL-3.0 License](LICENSE)
 - `instance-mcp` (`packages/mcp`): [AGPL-3.0 License](packages/mcp/LICENSE)
+
+
+## Repo Activity
+
+![Repository Activity](https://repobeats.axiom.co/api/embed/24b53ec6f318aa8686a028e2813f6465b5251d23.svg)
