@@ -25,49 +25,49 @@ Turn every comment, Story mention, and DM into a real sales conversation. AI han
 
 ## <img src=".github/assets/icons/sparkles.svg" width="19" height="19" align="absmiddle" alt="" /> Features
 
-### AI Sales Chat and Team Inbox
+#### AI Sales Chat and Team Inbox
 
 Turn your Instagram inbox into a real-time closing room where AI and your sales team work side by side. An AI sales rep answers product questions, handles objections from your playbook, shares booking calendars and payment links, and schedules automated follow-ups when a lead goes quiet. Whenever a human wants to step in, they can pause the AI with one click and take over the conversation.
 
 Your team gets AI reply suggestions when they need a fast draft, private Whisper notes that the customer never sees, `/` canned shortcuts, and one-click links to your payment pages, calendars, and case studies. Inside the chat, a live Lead Drawer gives reps everything on the go: the person's Instagram profile, tags, pipeline stage, AI qualification summary, pain points, budget, scheduled follow-ups (which you can send early or cancel), and a button to mark deals as Closed Won and record revenue.
 
-### Visual Automation Builder and AI Sales Agent
+#### Visual Automation Builder and AI Sales Agent
 
 Build multi-step DM funnels on a drag-and-drop canvas without writing code. Start from ready-made templates, describe what you want in plain English and let AI build the flow for you, or test the whole conversation in a live phone preview before turning it on.
 
 Drop in a **Profile Scoring** node to automatically score leads, catch deal-breakers, apply CRM tags, move pipeline stages, and route qualified buyers differently from casual browsers. Add an **AI Sales Agent** node with your own custom prompt so the AI can run the full sales conversation on autopilot: answering questions, sharing booking and payment links, creating follow-up sequences, and escalating VIPs or exit intents to your team. Built-in Flow Analytics show how each step performs with funnel percentages, drop-off rates, branch splits, and closed revenue right on your canvas.
 
-### Comment, Live, Story, and Icebreaker Triggers
+#### Comment, Live, Story, and Icebreaker Triggers
 
 Turn public engagement on your posts, Reels, Instagram Live broadcasts, and Stories into private DM conversations automatically. When someone comments a keyword, Instance can auto-like their comment and send the right DM right away. Built-in typo matching catches mobile spelling mistakes, spam protection hides toxic or scam comments before sending anything, and message rotation keeps your replies varied. You can also set up tap-to-start FAQ Icebreaker buttons right inside your Instagram DM screen.
 
 When people mention you in their Stories, Instance automatically saves every mention into your CRM's Story Mentions and UGC tab with VIP follower detection and promo code support, so you can download the clip, open Instagram to repost or mention them back, and track what you have already reposted. A built-in notification bell alerts your team for milestones, Story mentions, and newly qualified leads.
 
-### Rich DMs, Follower Gate, and Lead Capture
+#### Rich DMs, Follower Gate, and Lead Capture
 
 Send messages that feel native to Instagram, including swipeable product cards, clickable buttons, quick replies, voice notes, images, and PDFs. You can require people to follow your account before unlocking a link or freebie, and collect verified emails and phone numbers directly inside the chat.
 
-### Built-In CRM and Pipeline
+#### Built-In CRM and Pipeline
 
 Keep every prospect organized in a clean table or a drag-and-drop Kanban pipeline board. Create your own pipeline stages and company tags, filter leads by where they came from, who on your team owns the chat, or whether they are ready to buy, and open the Lead Drawer anytime to inspect full lead details, update stages, or view follow-ups. You can export your lead list to CSV anytime.
 
-### Content Scheduler
+#### Content Scheduler
 
 Plan, preview, and publish your Instagram Photos, Reels, Carousels, and Stories from one calendar. Switch between month, week, list, and daily views, manage multiple Instagram accounts, and link any scheduled post to a comment or Story automation so your DM funnel goes live the exact moment your post is published.
 
-### Bio Link Page
+#### Bio Link Page
 
 Build a custom landing page for your Instagram bio with a live mobile preview. Showcase product cards, add an FAQ section, lock exclusive links behind a passcode or email signup, and add one-tap buttons that open an Instagram or WhatsApp chat with a pre-filled keyword. Any lead who fills out your bio link form is saved straight into your CRM and your connected email list.
 
-### Audience Lists and Email Sync
+#### Audience Lists and Email Sync
 
 Group captured emails and phone numbers into organized lists and filter by how you want to reach them. Export lists to CSV or Excel, or connect Klaviyo, Mailchimp, Kit, Flodesk, or ActiveCampaign to sync new leads automatically as they come in and bulk-push existing lists with automatic retry if a sync ever fails.
 
-### Performance Analytics
+#### Performance Analytics
 
 See what is actually driving revenue, not just clicks. Track total leads, qualified prospects, closed deals, revenue, funnel drop-off points, how fast the AI responds, and how each teammate is performing in Sales Chat.
 
-### Team Roles, Workspaces, and AI Connectors
+#### Team Roles, Workspaces, and AI Connectors
 
 Run multiple brands or client workspaces from one dashboard with role-based permissions for your team (`Owner`, `Admin`, `Maintainer`, and `Viewer`). Owners and Admins can assign or round-robin distribute chats across reps, Maintainers can claim unassigned leads and close deals (with an optional Strict Mode so they only see their own and unassigned chats), and Viewers get safe read-only access.
 
@@ -97,10 +97,15 @@ Browse the **[instance mcp](https://www.npmjs.com/package/instance-mcp)**
 Instance is built around Meta's official messaging rules so your account stays safe as volume grows. Automated replies respect Instagram's 24-hour messaging window while giving human reps up to 7 days to follow up in Sales Chat. Replies are paced naturally with rate limits and randomized delays, the bot pauses automatically for 30 minutes whenever you reply manually from your phone, and spam comments are hidden before any DM goes out.
 
 
-## <img src=".github/assets/icons/building.svg" width="19" height="19" align="absmiddle" alt="" /> Managed Hosting, Custom Branding & Commercial Licensing
+<br />
 
-Want us to deploy and manage Instance on your server for your team, or launch a 100% white-label version under your own brand with a commercial license? Check out [Pricing & Custom Licensing](https://tryinstance.vercel.app/pricing).
+## <img src=".github/assets/icons/building.svg" width="19" height="19" align="absmiddle" alt="" /> Contact us
 
+Contact us if you are interested in **Managed Team Deployment** on your own server or a **White-Label Commercial License** for your agency or organization. You can also explore [Pricing & Licensing](https://tryinstance.vercel.app/pricing) or email [support@sumama.me](mailto:support@sumama.me).
+
+<a href="https://cal.com/sumama-khan/instance"><img alt="Book us with Cal.com" src="https://cal.com/book-with-cal-dark.svg" /></a>
+
+<br />
 
 ## <img src=".github/assets/icons/zap.svg" width="19" height="19" align="absmiddle" alt="" /> Quickstart
 
@@ -141,10 +146,6 @@ Complete setup guides, feature walkthroughs, API references, and MCP setup instr
 | **API Reference** | Interactive REST API docs (`/api/v1/*`) and outbound webhooks. | [Read API Reference](https://tryinstance.vercel.app/docs/api-reference/introduction) |
 | **MCP Server** | `instance-mcp` setup for Claude, Cursor, Windsurf, and MCP tools. | [Read MCP Guide](https://tryinstance.vercel.app/docs/mcp/overview) |
 
-## <img src=".github/assets/icons/life-buoy.svg" width="19" height="19" align="absmiddle" alt="" /> Need Help or Custom Deployment?
-
-Looking for a managed deployment, custom scaling, or dedicated support for your brand?
-- **Email**: [support@sumama.me](mailto:support@sumama.me)
 
 ## <img src=".github/assets/icons/layers.svg" width="19" height="19" align="absmiddle" alt="" /> Tech Stack
 
