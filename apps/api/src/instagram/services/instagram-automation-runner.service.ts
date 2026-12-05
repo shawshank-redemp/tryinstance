@@ -949,6 +949,9 @@ export class InstagramAutomationRunnerService {
           if (resolvedVal.includes('{{messageText}}')) {
             resolvedVal = resolvedVal.replace(/\{\{messageText\}\}/g, context.messageText);
           }
+          if (resolvedVal.includes('{{commentText}}')) {
+            resolvedVal = resolvedVal.replace(/\{\{commentText\}\}/g, context.messageText);
+          }
           if (resolvedVal.includes('{{username}}') && context.profile?.username) {
             resolvedVal = resolvedVal.replace(/\{\{username\}\}/g, context.profile.username);
           }
