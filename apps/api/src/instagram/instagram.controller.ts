@@ -264,20 +264,23 @@ export class InstagramWebhooksController {
     const isValid = this.instagramService.verifyWebhookSignature(rawBody, signature);
     const appSecret = process.env.INSTAGRAM_APP_SECRET || process.env.META_APP_SECRET;
 
-    if (process.env.NODE_ENV === 'production') {
-      if (!appSecret || !signature || !isValid) {
-        throw new UnauthorizedException('Invalid or missing signature');
-      }
-    } else if (appSecret && (!signature || !isValid)) {
+    const allowUnsigned =
+      process.env.NODE_ENV !== 'production' &&
+      process.env.ALLOW_UNSIGNED_WEBHOOKS === 'true';
+
+    if (allowUnsigned && !signature) {
       this.logger.warn(
-        `[InstagramWebhook] Signature verification mismatch in development mode (${signature ? 'invalid hash' : 'missing signature header'}). Proceeding for local development.`,
+        '[InstagramWebhook] Accepting unsigned webhook because local development bypass is enabled.',
       );
+    } else if (!appSecret || !signature || !isValid) {
+      throw new UnauthorizedException('Initvalid or missing signature');
     }
 
     // Decouple webhook processing from request thread: respond immediately to prevent Meta timeout
     void this.instagramService.processWebhookEvent(body).catch((err) => {
       console.error('[InstagramWebhook] Error processing webhook event:', err);
     });
+
     return { status: 'ok' };
   }
 
