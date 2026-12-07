@@ -273,7 +273,7 @@ export class InstagramWebhooksController {
         '[InstagramWebhook] Accepting unsigned webhook because local development bypass is enabled.',
       );
     } else if (!appSecret || !signature || !isValid) {
-      throw new UnauthorizedException('Initvalid or missing signature');
+      throw new UnauthorizedException('Invalid or missing signature');
     }
 
     // Decouple webhook processing from request thread: respond immediately to prevent Meta timeout

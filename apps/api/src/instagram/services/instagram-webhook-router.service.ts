@@ -131,17 +131,6 @@ export class InstagramWebhookRouterService {
     });
 
     if (!instagramAccount) return;
-    // Webhook Deduplication Guard (Redis Idempotency)
-    if (this.redisService) {
-      const isReserved = await this.redisService.reserveWebhookEvent(`echo:${messageMid}`);
-      if (!isReserved) {
-        this.logger.log(
-          `[WebhookDeduplicationGuard] Dropping duplicate echo webhook event ${messageMid}`,
-        );
-        return;
-      }
-    }
-
     let conversation = await this.prisma.conversation.findFirst({
       where: {
         instagramAccountId: instagramAccount.id,
@@ -454,7 +443,16 @@ export class InstagramWebhookRouterService {
     `echo_${recipientId}_${messagingEvent.timestamp || ''}_${(message?.text || '').substring(0, 32)}`;
 
     if (!recipientId || !senderId) return;
-
+     // Webhook Deduplication Guard (Redis Idempotency)
+    if (this.redisService) {
+      const isReserved = await this.redisService.reserveWebhookEvent(`echo:${messageMid}`);
+      if (!isReserved) {
+        this.logger.log(
+          `[WebhookDeduplicationGuard] Dropping duplicate echo webhook event ${messageMid}`,
+        );
+        return;
+      }
+    }
     // In an echo event, sender is our business account and recipient is the lead
     const instagramAccount = await this.prisma.instagramAccount.findFirst({
       where: {
